@@ -9,9 +9,15 @@
   "id": "phoenix_-b6n.1",
   "labels": [],
   "parent": "phoenix_-b6n",
+  "comments": [
+    {
+      "text": "Two user requirements land in this phase (see the epic comment for full text).\n\nA. CLEANROOM `mise.toml`. The `[env]` comment \"A version manager's archives hold a Hex built for another Elixir.\" is a truncated copy of a `hooray-harness/mise.toml` comment. Replace it with an original comment, written for this project, that says why `MIX_ARCHIVES = false` here. Do not mention kiex, asdf, or the harness. The same rule applies to every other file this phase writes: the three-line header comment on `mise.toml` and the `justfile`/`just/*.just` comments must be ours, not lifted from `../hooray-harness`. Reference repos are read-only for structure and patterns.\n\nB. NO DOTENV. `justfile` sets `set dotenv-load := false`, `.gitignore` ignores `.env`, and no `.env`, `.env.example`, or `.env.*` file is created or committed at any point. Secrets reach the app through the environment or through `compose.yml`, never through a dotenv file. Phase 0 only needs the justfile setting and the ignore rule; Phases 7 and 8 document and enforce the rest.\n\nC. ENVIRONMENT NOTE for whoever picks this up: the host is `aarch64` (linux-arm64), and mise already has erlang 29.0.3, elixir 1.20.2-otp-29, node 26.14.0, just 1.52.0 and gh 2.102.0 installed. Expert is NOT installed. The plan's suggested asset pattern `expert_linux_amd64` is wrong for this host; check `gh release view --repo expert-lsp/expert` for the aarch64 asset name, or use the `ubi:expert-lsp/expert` fallback. Record what actually worked.\n\nD. STALE STATE to clean up before generating: `.hooray/worktrees/p0/` holds a 7.6 MB `erl_crash.dump` and a `mise.toml` from an earlier stalled attempt, and branch `phoenix-b6n-0-bootstrap` (commit 58a94ad) is already pushed with only the toolchain pins. Do not treat that worktree as the implementation worktree; the crash dump is not source and must not be committed.",
+      "timestamp": "2026-12-05T23:19:33Z"
+    }
+  ],
   "priority": 2,
   "status": "open",
   "title": "Phase 0: Bootstrap Phoenix, pinned tooling, and modular just",
   "type": "task",
-  "updated_at": "2026-12-05T22:58:11Z"
+  "updated_at": "2026-12-05T23:19:33Z"
 }
