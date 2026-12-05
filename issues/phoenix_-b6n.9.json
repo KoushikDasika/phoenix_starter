@@ -11,9 +11,15 @@
   "id": "phoenix_-b6n.9",
   "labels": [],
   "parent": "phoenix_-b6n",
+  "comments": [
+    {
+      "text": "User requirement for this phase (full text on the epic): NO DOTENV FILES.\n\nThis ticket owns `compose.yml` and the production secret boundary, so it is where the rule is either honoured or broken.\n\n- Do NOT add an `env_file:` key to any service in `compose.yml`, and do not create a `.env` or `.env.prod` for compose interpolation to read. Compose reads `.env` by default in the project directory; that default must not be relied on or encouraged.\n- `SECRET_KEY_BASE` and any other secret reach the `app` service through the `environment:` mapping, interpolated from the caller's shell (for example `SECRET_KEY_BASE=${SECRET_KEY_BASE:?...}` guarded so it only bites in the active `prod` profile), or supplied by the deployment environment at runtime.\n- Keep the existing requirement that plain development `docker compose config` / `docker compose up` works with `SECRET_KEY_BASE` unset. An inactive profile must not make compose parsing fail.\n- Never commit a secret and never bake one into the image. This already follows from the no-dotenv rule: with no dotenv file there is no file to accidentally commit.\n- `config/runtime.exs` reads the secret from `System.get_env/1` only.\n\nAdd to Verification:\n- `! grep -rn 'env_file' compose.yml`\n- `! find . -path ./deps -prune -o -name '.env*' -print`\n- `docker compose config` succeeds with `SECRET_KEY_BASE` unset (development path still valid).\n- `docker compose --profile prod config` fails loudly when `SECRET_KEY_BASE` is unset, and succeeds when it is exported.\n\nAlso apply the epic's CLEANROOM rule: the `Dockerfile` and `rel/overlays` scripts are adapted from `mix phx.gen.release --docker` output and written for this project. Do not carry over Magex's Dockerfile comments, stage names, or version pins, and do not copy the plan's Node 24 examples.",
+      "timestamp": "2026-12-05T23:20:35Z"
+    }
+  ],
   "priority": 2,
   "status": "open",
   "title": "Phase 8: Release image with Node 26 SSR runtime",
   "type": "task",
-  "updated_at": "2026-12-05T22:58:30Z"
+  "updated_at": "2026-12-05T23:20:35Z"
 }
