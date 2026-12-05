@@ -9,9 +9,15 @@
   "id": "phoenix_-b6n.10",
   "labels": [],
   "parent": "phoenix_-b6n",
+  "comments": [
+    {
+      "text": "Two user requirements must be verified in this final phase (full text on the epic).\n\n1. NO DOTENV FILES — add these to the final verification run:\n   - `! find . -path ./deps -prune -o -name '.env*' -print` — no dotenv file anywhere in the tree.\n   - `grep -n 'dotenv-load' justfile` — must report `false`.\n   - `! grep -rn 'env_file' compose.yml` — no service loads a dotenv file.\n   - `grep -niE 'dotenv|\\.env' AGENTS.md` — every mention must be the prohibition, reviewed by hand.\n   - `docker compose config` succeeds in a clean shell with `SECRET_KEY_BASE` unset and no `.env` present.\n   - `docker compose --profile prod config` fails loudly when `SECRET_KEY_BASE` is unset and succeeds when it is exported.\n   Confirm `README.md` and `docs/editor.md` tell a new developer to export secrets or use compose, never to create a `.env`.\n\n2. CLEANROOM IMPLEMENTATION — the reference repositories are read-only inspiration for structure and patterns. No comment, doc string, config value, recipe, or file body may be copied from `../hooray-harness` or `../magex_workflows`. Sweep the finished tree for lifted text:\n   - `! grep -rniE 'hooray|kiex|asdf|mempalace|usage_rules|bmu' --include='*.md' --include='*.toml' --include='*.just' --include='*.ex' --include='*.exs' .` reviewed by hand; any hit must be a deliberate, project-justified reference, not copied prose.\n   - Spot-check `mise.toml`, `justfile`, `just/*.just`, `AGENTS.md`, `compose.yml`, and `Dockerfile` against their reference-repo counterparts and confirm the wording is ours.\n   - Note: `.bmu/` exists in the original checkout but the epic excludes bmu. Confirm it is not committed and is ignored or absent from the delivered tree.\n\nRecord the actual output of each of these in a ticket comment. Do not infer a pass from an earlier phase's green run.",
+      "timestamp": "2026-12-05T23:20:48Z"
+    }
+  ],
   "priority": 2,
   "status": "open",
   "title": "Phase 9: Finish namespaced workflows, README, and final verification",
   "type": "task",
-  "updated_at": "2026-12-05T22:58:30Z"
+  "updated_at": "2026-12-05T23:20:48Z"
 }
