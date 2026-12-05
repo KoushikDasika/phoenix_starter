@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-05T22:56:05Z",
+  "description": "## Why\nProvide development inspection and editor support without putting development-only tools into the production runtime.\n\n## Files\n- `mix.exs`, `mix.lock`, `config/dev.exs`, `lib/phoenix_starter_web/endpoint.ex` (modify).\n- `.mcp.json`, `docs/editor.md` (new).\n- `mise.toml` (verify Expert installation; change only if platform asset selection requires it).\n- `deps/tidewave/README.md` (read after dependency fetch; use the fetched documentation for actual API behavior).\n\n## Action items\n- [ ] Read the parent epic. Add Tidewave as a dev-only dependency, starting with `~\u003e 0.9` and verifying compatibility against actual documentation.\n- [ ] Install `plug Tidewave` directly above the Endpoint's code-reloading block, guarded by `Code.ensure_loaded?(Tidewave)` because the dependency is absent outside dev. Do not introduce `Mix.env()` in application lib code.\n- [ ] Confirm LiveView development `debug_heex_annotations` and `debug_attributes` are enabled.\n- [ ] Commit an HTTP MCP server entry named tidewave at `http://localhost:4000/tidewave/mcp` in `.mcp.json`.\n- [ ] Document Expert installed via mise, its `expert --stdio` command, concise Neovim 0.11+ setup using mix.exs/.git root markers and elixir/eelixir/heex filetypes, Zed's own download behavior, and Tidewave availability while `just dev up` runs.\n- [ ] Confirm Tidewave is not part of production dependencies. Keep Expert rather than copying the reference repository's changed LSP choice.\n- [ ] Exercise an MCP initialization with a real client in addition to the HTTP smoke check; a non-404 alone does not prove the integration works.\n\n## Verification\n- `mise exec -- expert --version`\n- `mise exec -- mix compile --warnings-as-errors`\n- `mise exec -- env MIX_ENV=prod mix deps.tree`\n- `mise exec -- just dev up`\n- `curl -sS -o /dev/null -w '%{http_code}\\n' http://localhost:4000/tidewave/mcp`\n\nRecord the MCP client's successful initialization and production dependency inspection. If a client is unavailable, report incomplete verification instead of claiming MCP success from an arbitrary HTTP status.\n\n## Acceptance\n- [ ] Expert starts successfully through the pinned toolchain.\n- [ ] Tidewave initializes in development and is absent from production.\n- [ ] Development LiveView debug annotations/attributes remain enabled.\n- [ ] Documentation is short, uses namespaced commands, and has no harness-specific setup.\n- [ ] Verification evidence and phase commit/publication status are recorded.",
+  "id": "phoenix_-b6n.5",
+  "labels": [],
+  "parent": "phoenix_-b6n",
+  "priority": 2,
+  "status": "open",
+  "title": "Phase 4: Development-only Tidewave and Expert setup",
+  "type": "task",
+  "updated_at": "2026-12-05T22:56:05Z"
+}
