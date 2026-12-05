@@ -1,2 +1,16 @@
+# The dev toolchain: `mise trust && mise install` at the repo root.
+# Keep erlang/elixir/node in step with the Dockerfile's build args.
+# Personal extras go in mise.local.toml (gitignored).
 [tools]
-"github:jallum/beadwork" = "latest"
+erlang = "29.0.3"
+elixir = "1.20.2-otp-29"
+node = "26"
+just = "1.52.0"
+gh = "2.102.0"
+rtk = "1.0.1"
+"github:jallum/beadwork" = "0.13.3"
+"github:expert-lsp/expert" = "latest"
+
+[env]
+# A version manager's archives hold a Hex built for another Elixir.
+MIX_ARCHIVES = "false"
