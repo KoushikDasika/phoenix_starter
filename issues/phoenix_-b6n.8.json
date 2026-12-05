@@ -11,9 +11,15 @@
   "id": "phoenix_-b6n.8",
   "labels": [],
   "parent": "phoenix_-b6n",
+  "comments": [
+    {
+      "text": "User requirement for this phase (full text on the epic): NO DOTENV FILES.\n\n`AGENTS.md` must state this as an explicit project rule, not a passing mention. Suggested content, to be written in our own words:\n\n- This project has no dotenv files. Do not create `.env`, `.env.example`, or `.env.*`, and do not add a dotenv loader.\n- `justfile` sets `set dotenv-load := false`; that is deliberate and must not be flipped.\n- Every secret and environment-specific value comes from the process environment or from `compose.yml`. For local development, export the variable in your shell or put it in `compose.yml`'s `environment:` mapping; for production, the same, supplied by the deployment environment.\n- Reason to record: a dotenv file puts a secret on a developer's disk and one `cp` away from being committed. The environment and compose keep the value's origin explicit and keep it out of the repository.\n- Point at the concrete places this is already enforced: `justfile`, `.gitignore`, `config/runtime.exs`, and `compose.yml`.\n\nAlso apply the epic's CLEANROOM rule to this ticket: `AGENTS.md` and `CLAUDE.md` are written for this project. The existing `! grep -ni hooray AGENTS.md` verification stays, and the cleanroom rule generalizes it — no section, rule, or example may be copied from `../hooray-harness/AGENTS.md` even when the concept is the same. Reuse the concept, write the prose.\n\nAdd to Verification:\n- `! grep -rniE 'dotenv|\\.env' AGENTS.md | grep -vi 'no dotenv'` reviewed by hand: every mention of dotenv in `AGENTS.md` must be the prohibition, never an instruction to use one.\n- `! grep -rn 'env_file' compose.yml` (Phase 8 owns compose; confirm neither file introduces one).",
+      "timestamp": "2026-12-05T23:20:16Z"
+    }
+  ],
   "priority": 2,
   "status": "open",
   "title": "Phase 7: Lean project instructions and engineering rules",
   "type": "task",
-  "updated_at": "2026-12-05T22:58:27Z"
+  "updated_at": "2026-12-05T23:20:16Z"
 }
