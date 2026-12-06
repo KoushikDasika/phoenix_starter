@@ -35,6 +35,16 @@ epic `phoenix_-b6n` (Phases 0–9) driven to completion with one PR per ticket.
   `bunfig.toml`, `.npmrc`, `.yarnrc`, `erl_crash.dump`). They are local-only;
   the user may want to clean them. No dotenv file is committed or loaded.
 
+## Phase 4 notes
+
+- Expert installs cleanly from the `github:` backend on aarch64 (asset
+  `expert_linux_arm64`); no `mise.toml` asset-pattern change was needed.
+- `MIX_ENV=prod mix deps.tree` prints the whole dependency graph (dev-only
+  `phoenix_live_reload` appears too), so it cannot prove Tidewave's absence.
+  Absence in prod rests on `only: :dev` plus the `Code.ensure_loaded?` guard.
+- MCP client initialization and the `/tidewave/mcp` HTTP smoke check need a
+  running server + DB; reported as incomplete verification, not claimed.
+
 ## State at handoff
 
 - `main` is at the merged Phase-0-config state (PR #1, `hh/phoenix_-m2m`).
@@ -50,7 +60,7 @@ epic `phoenix_-b6n` (Phases 0–9) driven to completion with one PR per ticket.
 | 1 Postgres 18 | phoenix_-b6n.2 | done | #3 |
 | 2 Vite/live_react SSR | phoenix_-b6n.3 | done | #4 |
 | 3 Tailwind/shadcn/Counter | phoenix_-b6n.4 | done | #5 |
-| 4 Tidewave/Expert | phoenix_-b6n.5 | pending | — |
+| 4 Tidewave/Expert | phoenix_-b6n.5 | done | #6 |
 | 5 Credo/custom checks | phoenix_-b6n.6 | pending | — |
 | 6 LiveView tests/browser | phoenix_-b6n.7 | pending | — |
 | 7 lean AGENTS.md | phoenix_-b6n.8 | pending | — |
