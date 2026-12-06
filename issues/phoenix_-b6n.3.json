@@ -11,9 +11,15 @@
   "id": "phoenix_-b6n.3",
   "labels": [],
   "parent": "phoenix_-b6n",
+  "comments": [
+    {
+      "text": "Phase 2 delivered on branch phase-2 (stacked on phase-1), PR #4 open. live_react 2.0 + nodejs 3.2; Vite sole pipeline (liveReactPlugin, React, Tailwind v4 @tailwindcss/vite, ES2022, @ alias, optimizeDeps, prod ssr.noExternal); assets/js/app.js + css/app.css; SSR server.js bundled to priv/react-components/server.js with ESM marker; dev ViteJS SSR + npm watcher, test SSR off, prod NodeJS 4-worker pool before Endpoint; assets.setup/build/deploy aliases + typecheck script. Verification: mix deps.get, npm install, mix compile (dev+test --warnings-as-errors), npm run build, npm run build-server, npm run typecheck all pass. Deviations: installer JS/JSX kept (reconciled, tsc clean); PostCSS removed; esbuild install-script warning but builds pass.",
+      "timestamp": "2026-12-06T06:28:51Z"
+    }
+  ],
   "priority": 2,
   "status": "open",
   "title": "Phase 2: Vite, live_react SSR, and frontend dependencies",
   "type": "task",
-  "updated_at": "2026-12-05T22:58:16Z"
+  "updated_at": "2026-12-06T06:28:51Z"
 }
