@@ -24,7 +24,13 @@
       checks: %{
         # ExSlop recommended set, appended to the explicit list so strict mode
         # stays reproducible instead of relying on plugin auto-enable.
-        enabled: Enum.map(ExSlop.recommended_checks(), &{&1, []})
+        enabled:
+          Enum.map(ExSlop.recommended_checks(), &{&1, []}) ++
+            [
+              {PhoenixStarter.Credo.Tests.NoApplicationPutEnvInTests, []},
+              {PhoenixStarter.Credo.Tests.NoGlobalStateInTests, []},
+              {PhoenixStarter.Credo.Design.RawSpawnCheck, []}
+            ]
       }
     }
   ]

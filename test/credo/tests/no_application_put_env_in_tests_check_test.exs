@@ -30,7 +30,7 @@ defmodule PhoenixStarter.Credo.Tests.NoApplicationPutEnvInTestsTest do
       Application.delete_env(:phoenix_starter, :key)
       """)
 
-    assert length(issues) == 2
+    assert [_put_all_env, _delete_env] = issues
   end
 
   test "allows config reads in tests" do
