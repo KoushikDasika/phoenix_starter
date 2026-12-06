@@ -5,6 +5,11 @@
       "mix compile --warnings-as-errors",
       "mix credo --strict",
       "mix test {test_files}"
-    ]
+    ],
+    "e2e": [],
+    "e2e_dir": "e2e",
+    "e2e_gate": false,
+    "smoke": false,
+    "tmux": true
   }
 }
