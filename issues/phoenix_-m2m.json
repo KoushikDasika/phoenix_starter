@@ -2,6 +2,7 @@
   "assignee": "Koushik Dasika",
   "blocked_by": [],
   "blocks": [],
+  "closed_at": "2026-12-06T00:56:08Z",
   "created": "2026-12-06T00:04:06Z",
   "description": "## Why\n\nTwo Phase 0 gaps in `phoenix_starter`:\n\n1. The repo has no `AGENT.md`, so an agent working here has no rule about\n   secrets. The project forbids dotenv files: every secret reaches the app\n   through Docker Compose or the process environment, never a `.env` file.\n2. `mise.toml` pins only beadwork. With no pinned Elixir/OTP and no Hex\n   archive setting, a version manager's `~/.mix/archives` can hand Mix a Hex\n   built for a different Elixir, which breaks `mix deps.get` / `mix test`.\n   Confirmed locally: `mise exec -- mix test` currently fails with\n   `mise ERROR \"mix\" couldn't exec process: No such file or directory`\n   (mise 2026.8.3 linux-arm64) because no Elixir is pinned.\n\n## Files\n\n- `AGENT.md` (new)\n- `mise.toml`\n\n## Action items\n\n1. Create `AGENT.md` with a \"Secrets: no dotenv files\" section stating:\n   - no `.env` files, and no code path that loads one;\n   - secrets arrive only via Docker Compose (`compose.yml` `environment:` /\n     `secrets:`) or the real process environment;\n   - read them with `System.get_env/1` (or `runtime.exs` config) and document\n     the variable in `compose.yml`; never commit a secret.\n   Keep the file lean — a short header plus this section. Phase 7 of the plan\n   grows it later; do not pre-write the rest.\n2. `mise.toml`: add the Elixir/OTP pins and the Hex env block. Target:\n\n   ```toml\n   # The dev toolchain: `mise trust \u0026\u0026 mise install` at the repo root.\n   # Keep erlang/elixir in step with the Dockerfile's build args.\n   # Personal extras go in mise.local.toml (gitignored).\n   [tools]\n   erlang = \"29.0.3\"\n   elixir = \"1.20.2-otp-29\"\n   \"github:jallum/beadwork\" = \"latest\"\n\n   [env]\n   # A version manager's archives hold a Hex built for another Elixir.\n   MIX_ARCHIVES = false\n   ```\n\n   Leave the beadwork pin exactly as it is. Do NOT add node/just/gh/rtk/expert\n   — later phases own those; this change is the Hex setup on its own.\n\n## Verification\n\nRun under the pinned toolchain and quote the real output:\n\n- `mise trust \u0026\u0026 mise install` resolves erlang 29.0.3 and elixir 1.20.2-otp-29.\n- `mise exec -- elixir --version` reports 1.20.2 on OTP 29.\n- Hex works on that Elixir: `mise exec -- mix local.hex --if-missing --force`,\n  then `mise exec -- mix hex.info`.\n- `mise exec -- mix test` no longer fails with `\"mix\" couldn't exec process`.\n  There is no mix project yet, so a \"not inside a mix project\" message is the\n  expected outcome — report it verbatim rather than treating it as a pass.\n\nThe sandbox bash allowlist only permits `mise exec -- mix test`. If a command\nabove is refused, or `mise install` cannot write its data dir, say so plainly\nwith the exact error instead of working around it.\n\n## Acceptance\n\n- `AGENT.md` states the no-dotenv rule and the two allowed secret channels.\n- `mise.toml` pins erlang/elixir and sets `MIX_ARCHIVES = false` with the\n  \"version manager's archives\" comment.\n- Verification output is quoted in a ticket comment; any blocked step is named\n  as a blocker, not skipped.\n- One PR against `main` for this ticket.\n\nOut of scope: `.gitignore` entries for `.env` / `mise.local.toml`, the rest of\nthe Phase 0 toolchain, and any Phoenix app generation.",
   "id": "phoenix_-m2m",
@@ -13,8 +14,8 @@
     }
   ],
   "priority": 2,
-  "status": "in_progress",
+  "status": "closed",
   "title": "Phase 0: no-dotenv policy in AGENT.md and Hex setup in mise.toml",
   "type": "task",
-  "updated_at": "2026-12-06T00:21:01Z"
+  "updated_at": "2026-12-06T00:56:08Z"
 }
