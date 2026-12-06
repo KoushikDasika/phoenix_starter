@@ -29,6 +29,9 @@ phoenix_starter-*.tar
 .env
 mise.local.toml
 
+# Local working docs (never commit)
+/HANDOFF.md
+
 # Project-local Hex / phx_new archives
 /.mix/
 

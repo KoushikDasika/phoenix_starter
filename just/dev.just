@@ -13,6 +13,10 @@ test *ARGS:
 test-frontend:
     mise exec -- npm --prefix assets run test-frontend
 
+# Static analysis: compile, strict Credo, and format check.
+lint:
+    mise exec -- mix lint
+
 # Open an IEx shell with the app loaded.
 shell:
     mise exec -- iex -S mix
