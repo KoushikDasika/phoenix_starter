@@ -33,7 +33,7 @@ epic `phoenix_-b6n` (Phases 0–9) driven to completion with one PR per ticket.
 | --- | --- | --- | --- |
 | 0 bootstrap+tooling | phoenix_-b6n.1 | done | #2 |
 | 1 Postgres 18 | phoenix_-b6n.2 | done | #3 |
-| 2 Vite/live_react SSR | phoenix_-b6n.3 | pending | — |
+| 2 Vite/live_react SSR | phoenix_-b6n.3 | done | #4 |
 | 3 Tailwind/shadcn/Counter | phoenix_-b6n.4 | pending | — |
 | 4 Tidewave/Expert | phoenix_-b6n.5 | pending | — |
 | 5 Credo/custom checks | phoenix_-b6n.6 | pending | — |
