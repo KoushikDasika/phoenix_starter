@@ -4,6 +4,7 @@
     "phoenix_-b6n.5"
   ],
   "blocks": [
+    "phoenix_-b6n.11",
     "phoenix_-b6n.7"
   ],
   "created": "2026-12-05T22:56:41Z",
@@ -15,5 +16,5 @@
   "status": "open",
   "title": "Phase 5: Strict Credo, portable custom checks, and frontend lint",
   "type": "task",
-  "updated_at": "2026-12-05T22:58:23Z"
+  "updated_at": "2026-12-06T15:18:26Z"
 }
