@@ -29,7 +29,8 @@
             [
               {PhoenixStarter.Credo.Tests.NoApplicationPutEnvInTests, []},
               {PhoenixStarter.Credo.Tests.NoGlobalStateInTests, []},
-              {PhoenixStarter.Credo.Design.RawSpawnCheck, []}
+              {PhoenixStarter.Credo.Design.RawSpawnCheck, []},
+              {PhoenixStarter.Credo.Design.TestAsyncCheck, []}
             ]
       }
     }
