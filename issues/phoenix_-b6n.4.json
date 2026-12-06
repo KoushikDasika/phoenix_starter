@@ -11,9 +11,15 @@
   "id": "phoenix_-b6n.4",
   "labels": [],
   "parent": "phoenix_-b6n",
+  "comments": [
+    {
+      "text": "Done on branch phase-3, PR #5 (base phase-2). Evidence: npm run typecheck clean; npm run test-frontend 3 passed (store init/increment/independence); mix compile --warnings-as-errors clean; mix assets.build clean (client + SSR). SSR enabled dev (ViteJS) / prod (NodeJS), disabled in test. Deviations recorded in HANDOFF.md: removed phase-2 example components; button imports cn relatively (@ alias scoped to react-components); \u003c.icon\u003e now inline Heroicon SVGs; deleted stray 0-byte root package.json that broke Vitest config load.",
+      "timestamp": "2026-12-06T14:36:30Z"
+    }
+  ],
   "priority": 2,
   "status": "open",
   "title": "Phase 3: Tailwind v4, shadcn, and one isolated Zustand-backed Counter",
   "type": "task",
-  "updated_at": "2026-12-05T22:58:18Z"
+  "updated_at": "2026-12-06T14:36:30Z"
 }
