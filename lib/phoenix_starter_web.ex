@@ -87,6 +87,9 @@ defmodule PhoenixStarterWeb do
       # Core UI components
       import PhoenixStarterWeb.CoreComponents
 
+      # React island helpers (getHooks, vite_assets)
+      import LiveReact
+
       # Common modules used in templates
       alias Phoenix.LiveView.JS
       alias PhoenixStarterWeb.Layouts
