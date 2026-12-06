@@ -20,6 +20,21 @@ epic `phoenix_-b6n` (Phases 0–9) driven to completion with one PR per ticket.
   `gh release view` to confirm the aarch64 asset name. Asset selection is
   UNVERIFIED; re-check on a real host (`gh release view --repo expert-lsp/expert`).
 
+## Phase 3 notes (deviations)
+
+- Removed the phase-2 example components (`Simple`, `Link`, `LinkExample`) and
+  `index.js`; the registry now exports only `Counter`.
+- `button.tsx` imports `cn` from `../../lib/utils` because the `@` alias is
+  scoped to `react-components` while `lib/utils.ts` lives at `assets/lib`.
+- `<.icon>` renders inline Heroicon SVGs; the old class-based path depended on a
+  v3-era heroicons Tailwind plugin that is not installed.
+- Deleted a stray 0-byte root `package.json` (git-excluded, invalid JSON) that
+  broke Vitest's config load.
+- The working tree contains stray, git-ignored artifacts not committed by any
+  phase (`.env*`, root `node_modules`, `yarn.lock`, `pnpm-lock.yaml`,
+  `bunfig.toml`, `.npmrc`, `.yarnrc`, `erl_crash.dump`). They are local-only;
+  the user may want to clean them. No dotenv file is committed or loaded.
+
 ## State at handoff
 
 - `main` is at the merged Phase-0-config state (PR #1, `hh/phoenix_-m2m`).
@@ -34,7 +49,7 @@ epic `phoenix_-b6n` (Phases 0–9) driven to completion with one PR per ticket.
 | 0 bootstrap+tooling | phoenix_-b6n.1 | done | #2 |
 | 1 Postgres 18 | phoenix_-b6n.2 | done | #3 |
 | 2 Vite/live_react SSR | phoenix_-b6n.3 | done | #4 |
-| 3 Tailwind/shadcn/Counter | phoenix_-b6n.4 | pending | — |
+| 3 Tailwind/shadcn/Counter | phoenix_-b6n.4 | done | #5 |
 | 4 Tidewave/Expert | phoenix_-b6n.5 | pending | — |
 | 5 Credo/custom checks | phoenix_-b6n.6 | pending | — |
 | 6 LiveView tests/browser | phoenix_-b6n.7 | pending | — |
