@@ -22,10 +22,9 @@
         ]
       },
       checks: %{
-        enabled:
-          # ExSlop recommended set, appended to the explicit list so strict mode
-          # stays reproducible instead of relying on plugin auto-enable.
-          Enum.map(ExSlop.recommended_checks(), &{&1, []})
+        # ExSlop recommended set, appended to the explicit list so strict mode
+        # stays reproducible instead of relying on plugin auto-enable.
+        enabled: Enum.map(ExSlop.recommended_checks(), &{&1, []})
       }
     }
   ]
