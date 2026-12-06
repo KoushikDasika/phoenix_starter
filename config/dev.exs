@@ -25,7 +25,9 @@ config :phoenix_starter, PhoenixStarterWeb.Endpoint,
   code_reloader: true,
   debug_errors: true,
   secret_key_base: "b3A/FVQl1nRJkNTsWsJeSINm51I6mSICvkPYnxbUPSRN/nQuKJJTq93bUv7RxIB8",
-  watchers: []
+  watchers: [
+    npm: ["run", "dev", cd: Path.expand("../assets", __DIR__)]
+  ]
 
 # ## SSL Support
 #
@@ -73,3 +75,9 @@ config :phoenix_live_view,
 
 # Disable swoosh api client as it is only required for production adapters.
 config :swoosh, :api_client, false
+
+# Dev SSR renders React islands through the Vite dev server.
+config :live_react,
+  vite_host: "http://localhost:5173",
+  ssr_module: LiveReact.SSR.ViteJS,
+  ssr: true

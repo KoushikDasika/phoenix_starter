@@ -23,3 +23,8 @@ config :logger, level: :info
 
 # Runtime production configuration, including reading
 # of environment variables, is done on config/runtime.exs.
+
+# Production SSR renders React islands in Node workers.
+config :live_react,
+  ssr_module: LiveReact.SSR.NodeJS,
+  ssr: true
