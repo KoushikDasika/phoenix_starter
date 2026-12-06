@@ -4,9 +4,14 @@
 up:
     mise exec -- mix phx.server
 
-# Run the test suite with warnings as errors.
-test:
-    mise exec -- mix test --warnings-as-errors
+# Run the test suite (Mix + frontend) with warnings as errors.
+test *ARGS:
+    mise exec -- mix test --warnings-as-errors {{ARGS}}
+    mise exec -- npm --prefix assets run test-frontend
+
+# Run only the frontend (Vitest) tests.
+test-frontend:
+    mise exec -- npm --prefix assets run test-frontend
 
 # Open an IEx shell with the app loaded.
 shell:
