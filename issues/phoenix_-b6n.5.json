@@ -11,9 +11,15 @@
   "id": "phoenix_-b6n.5",
   "labels": [],
   "parent": "phoenix_-b6n",
+  "comments": [
+    {
+      "text": "Done on branch phase-4, PR #6 (base phase-3). Evidence: expert --version -\u003e 0.2.4 (github backend picked expert_linux_arm64, no mise.toml change); mix compile --warnings-as-errors clean; MIX_ENV=prod mix deps.tree inspected (prints full graph, so absence rests on only: :dev + Code.ensure_loaded? guard). Incomplete verification reported, not claimed: MCP client init and /tidewave/mcp HTTP smoke need a running server + DB (verification-loop gate); no real MCP client in sandbox.",
+      "timestamp": "2026-12-06T14:42:34Z"
+    }
+  ],
   "priority": 2,
   "status": "open",
   "title": "Phase 4: Development-only Tidewave and Expert setup",
   "type": "task",
-  "updated_at": "2026-12-05T22:58:20Z"
+  "updated_at": "2026-12-06T14:42:34Z"
 }
