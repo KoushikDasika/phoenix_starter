@@ -1,6 +1,7 @@
 {
   "assignee": "",
   "blocked_by": [
+    "phoenix_-b6n.11",
     "phoenix_-b6n.7"
   ],
   "blocks": [
@@ -21,5 +22,5 @@
   "status": "open",
   "title": "Phase 7: Lean project instructions and engineering rules",
   "type": "task",
-  "updated_at": "2026-12-05T23:20:16Z"
+  "updated_at": "2026-12-06T15:18:26Z"
 }
