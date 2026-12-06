@@ -21,11 +21,15 @@
     {
       "text": "Compatibility finding carried over from phoenix_-m2m (PR #1), relevant to the \"Set MIX_ARCHIVES = false\" action item.\n\nMIX_ARCHIVES is Mix's archives *directory* variable (default $MIX_HOME/archives), not an on/off flag. Setting it to the literal string \"false\" does not disable archive lookup; it repoints Mix at a relative path named `false`. Two failure modes, both hit by every developer:\n\n(a) `mix local.hex --if-missing --force` writes the hex escript into a stray `./false/` directory inside the repo, and `mix hex.info` then resolves tasks from that path;\n(b) if `mix local.hex` ignores the variable and installs to ~/.mix/archives, `mix hex.info` cannot find it and the setting is dead config.\n\nEither way the stated goal — Hex working on the pinned Elixir — is not achieved by that value.\n\nRecommendation for this ticket: point the variable at a project-local directory instead, e.g. MIX_ARCHIVES = \"{{config_root}}/.mix/archives\", and write the original comment around that. Note that this puts the Hex escript inside the checkout, so `.gitignore` needs a `.mix/` rule; this ticket already owns `.gitignore`, so add it there.\n\nUnverified from the sandbox: `mise trust`, `mix local.hex`, `mix hex.info` and `elixir --version` were all refused, so neither the templating expansion of `{{config_root}}` inside `[env]` nor the resulting Hex resolution has been confirmed. Confirm both with the commands this ticket already lists, and check that the escript lands under `\u003crepo\u003e/.mix/archives/` rather than a literal `{{config_root}}/` tree.",
       "timestamp": "2026-12-06T00:56:08Z"
+    },
+    {
+      "text": "Phase 0 delivered on branch phase-0, PR #2 (open, awaiting user merge). Bootstrap commit d65ccff = raw generator output; 819c0b4 = toolchain/just/ignore rules. Verification: mix compile clean; just --list, just --dry-run dev test, just --dry-run dev shell pass; no .env file; justfile has `set dotenv-load := false`; cleanroom grep (hooray|kiex|asdf) empty. MIX_ARCHIVES set to project-local path (not false). Expert pinned via github backend; aarch64 asset selection UNVERIFIED (sandbox cannot run gh release view).",
+      "timestamp": "2026-12-06T06:13:22Z"
     }
   ],
   "priority": 2,
   "status": "in_progress",
   "title": "Phase 0: Bootstrap Phoenix, pinned tooling, and modular just",
   "type": "task",
-  "updated_at": "2026-12-06T00:58:37Z"
+  "updated_at": "2026-12-06T06:13:22Z"
 }
