@@ -32,7 +32,9 @@ defmodule PhoenixStarter.MixProject do
   end
 
   # Specifies which paths to compile per environment.
-  defp elixirc_paths(:test), do: ["lib", "test/support"]
+  # Custom Credo checks live in credo/ and must never ship in prod.
+  defp elixirc_paths(:test), do: ["lib", "credo", "test/support"]
+  defp elixirc_paths(:dev), do: ["lib", "credo"]
   defp elixirc_paths(_), do: ["lib"]
 
   # Specifies your project dependencies.
@@ -59,7 +61,10 @@ defmodule PhoenixStarter.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      {:tidewave, "~> 0.9", only: :dev, runtime: false}
+      {:tidewave, "~> 0.9", only: :dev, runtime: false},
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
+      {:lex_credo, "~> 0.4.1", only: [:dev, :test], runtime: false},
+      {:ex_slop, "~> 0.4.5", only: [:dev, :test], runtime: false}
     ]
   end
 
@@ -81,6 +86,8 @@ defmodule PhoenixStarter.MixProject do
       ],
       "assets.deploy": ["assets.build", "phx.digest"],
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
+      # Compile first so the custom checks in credo/ cannot be silently skipped.
+      lint: ["compile --warnings-as-errors", "credo --strict", "format --check-formatted"],
       precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]
     ]
   end
