@@ -1,0 +1,21 @@
+# Secrets never live in the repo; see AGENT.md.
+.env
+
+# Local toolchain overrides.
+mise.local.toml
+
+# Hex archives installed through MIX_ARCHIVES in mise.toml.
+/.mix/
+
+# Frontend dependencies and generated assets.
+/assets/node_modules/
+/priv/static/assets/
+/priv/react-components/
+
+# Expert LSP working data.
+/.expert/
+
+# Browser test dependencies and output.
+/e2e/node_modules/
+/e2e/test-results/
+/e2e/playwright-report/
