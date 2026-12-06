@@ -15,11 +15,15 @@
     {
       "text": "User requirement carried into this phase (full text on the epic): NO DOTENV FILES.\n\nThis ticket creates `compose.yml` for the development PostgreSQL service, so it sets the precedent the release phase follows.\n\n- No `env_file:` key on the postgres service, and no `.env` file in the repository root for compose to pick up automatically.\n- Any database credential or port setting the service needs comes from an `environment:` mapping with a compose default (for example `${POSTGRES_PASSWORD:-postgres}`) or a literal in `compose.yml`. A development-only default that is not a secret is fine to write literally; a real secret is not.\n- `just dev up` / the services recipes must not source a dotenv file, and `justfile` keeps `set dotenv-load := false` from Phase 0.\n- Document in the recipe or a comment that production secrets come from the environment, not from a file.\n\nAdd to Verification:\n- `! grep -rn 'env_file' compose.yml`\n- `! find . -path ./deps -prune -o -name '.env*' -print`\n- `docker compose config` succeeds in a clean shell with no `.env` present.",
       "timestamp": "2026-12-05T23:20:35Z"
+    },
+    {
+      "text": "Phase 1 delivered on branch phase-1 (stacked on phase-0), PR #3 open. compose.yml postgres:18 on 127.0.0.1:15432, named volume at /var/lib/postgresql, read-only init SQL, pg_isready healthcheck 5s/5s/20; dev/test Repo at localhost:15432 keeping MIX_TEST_PARTITION + Sandbox; just dev services-up/services-down + just setup dev. just --list and mix compile pass. Container checks (compose config, services-up, psql, ecto.create/migrate) deferred to the permitted verification environment (no docker in this sandbox).",
+      "timestamp": "2026-12-06T06:16:49Z"
     }
   ],
   "priority": 2,
   "status": "open",
   "title": "Phase 1: PostgreSQL 18 development services",
   "type": "task",
-  "updated_at": "2026-12-05T23:20:35Z"
+  "updated_at": "2026-12-06T06:16:49Z"
 }
