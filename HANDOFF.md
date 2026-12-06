@@ -31,7 +31,7 @@ epic `phoenix_-b6n` (Phases 0–9) driven to completion with one PR per ticket.
 
 | Phase | Ticket | Status | PR |
 | --- | --- | --- | --- |
-| 0 bootstrap+tooling | phoenix_-b6n.1 | in progress | — |
+| 0 bootstrap+tooling | phoenix_-b6n.1 | done | #2 |
 | 1 Postgres 18 | phoenix_-b6n.2 | pending | — |
 | 2 Vite/live_react SSR | phoenix_-b6n.3 | pending | — |
 | 3 Tailwind/shadcn/Counter | phoenix_-b6n.4 | pending | — |
