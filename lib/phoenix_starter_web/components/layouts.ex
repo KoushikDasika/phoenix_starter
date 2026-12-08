@@ -1,7 +1,9 @@
 defmodule PhoenixStarterWeb.Layouts do
   @moduledoc """
-  This module holds layouts and related functionality
-  used by your application.
+  Shared HTML layouts and flash rendering for every page.
+
+  Keeps the app shell (header, main, flash group) in one place so individual
+  pages only supply their own content.
   """
   use PhoenixStarterWeb, :html
 

@@ -1,18 +1,9 @@
 defmodule PhoenixStarterWeb.ConnCase do
   @moduledoc """
-  This module defines the test case to be used by
-  tests that require setting up a connection.
+  Base case for tests that drive a connection through the endpoint.
 
-  Such tests rely on `Phoenix.ConnTest` and also
-  import other functionality to make it easier
-  to build common data structures and query the data layer.
-
-  Finally, if the test case interacts with the database,
-  we enable the SQL sandbox, so changes done to the database
-  are reverted at the end of every test. If you are using
-  PostgreSQL, you can even run database tests asynchronously
-  by setting `use PhoenixStarterWeb.ConnCase, async: true`, although
-  this option is not recommended for other databases.
+  Brings in `Phoenix.ConnTest` and the data-layer helpers, and wraps each test
+  in the Ecto SQL sandbox so writes roll back automatically.
   """
 
   use ExUnit.CaseTemplate
