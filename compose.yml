@@ -4,7 +4,8 @@ services:
     image: postgres:18
     restart: unless-stopped
     ports:
-      - "127.0.0.1:15432:5432"
+      # Host port 5434 keeps us clear of a local Postgres on the default 5432.
+      - "127.0.0.1:5434:5432"
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
