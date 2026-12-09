@@ -62,6 +62,7 @@ defmodule PhoenixStarter.MixProject do
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
       {:tidewave, "~> 0.9", only: :dev, runtime: false},
+      {:igniter, "~> 0.9", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:lex_credo, "~> 0.4.1", only: [:dev, :test], runtime: false},
       {:ex_slop, "~> 0.4.5", only: [:dev, :test], runtime: false}
