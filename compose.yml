@@ -1,0 +1,24 @@
+# Local development services. Start with `just dev services-up`.
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    ports:
+      # Host 5434: port 15432 is occupied by another local Postgres.
+      - "127.0.0.1:5434:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: phoenix_starter_dev
+    volumes:
+      # PG18 stores data at /var/lib/postgresql, not the pre-PG18 /data subdir.
+      - phoenix_starter_postgres:/var/lib/postgresql
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d phoenix_starter_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  phoenix_starter_postgres:
