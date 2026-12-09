@@ -1,0 +1,14 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-09T02:44:03Z",
+  "description": "## Why\n\nThe starter's baseline setup (toolchain pins, no-dotenv policy, ignore rules,\nmodular justfile, lint wiring) has been applied by hand across work-loop runs.\nThere is no single reproducible entry point, so a fresh checkout cannot be\nbrought to the starter baseline with one command and the conventions drift.\n\nThe user asked for \"a mix igniter script that does all these things.\" `igniter`\nis a Hex package (\"a code generation and project patching framework\"), so the\nbootstrap should be expressed as an igniter script rather than ad-hoc shell.\n\n## Files\n\n- `mix.exs` (add `igniter` as a dev/test-only, runtime-false dependency)\n- A new igniter script module + a mix task that runs it (name per igniter's\n  actual API; read `deps/igniter` to resolve it, do not guess)\n- `mix.lock`\n\n## Action items\n\n- [ ] Add `{:igniter, \"~\u003e 0.9\", only: [:dev, :test], runtime: false}` (confirm\n      the real constraint from hex/deps) and `mix deps.get`.\n- [ ] Read `deps/igniter` (README + lib) to learn the real API for a custom\n      igniter / patch script. Do not invent an API.\n- [ ] Write an igniter script that idempotently applies the starter baseline to\n      a Phoenix checkout: mise toolchain pins, the AGENT.md no-dotenv policy,\n      the `.gitignore` rules (including `.env*`), the modular justfile with\n      `set dotenv-load := false`, and the credo/lint wiring. Skip steps whose\n      target already matches (idempotent).\n- [ ] Expose it as a mix task (e.g. `mix starter.ignite` or igniter's native\n      entry point) so `mise exec -- mix \u003ctask\u003e` runs the whole bootstrap.\n- [ ] Do NOT introduce any `.env` file; the script must not create or source one.\n- [ ] Keep comments original and \u003c=3 lines; no copied reference-repo text.\n\n## Verification\n\n- `mise exec -- mix compile --warnings-as-errors`\n- `mise exec -- mix \u003cigniter task\u003e` runs clean and is idempotent (second run is\n  a no-op).\n- `! find . -path ./deps -prune -o -name '.env*' -print` still reports nothing\n  new created by the script.\n- `mise exec -- mix format --check-formatted`\n\n## Acceptance\n\n- One command brings a checkout to the starter baseline.\n- Re-running is a no-op (idempotent).\n- No dotenv file is created or referenced.\n- Compiles clean; focused verification quoted in a ticket comment.\n\nOut of scope: re-doing phases 1-9; this ticket only captures the baseline\nbootstrap as an igniter script.",
+  "id": "phoenix_-74g",
+  "labels": [],
+  "priority": 2,
+  "status": "open",
+  "title": "Add mix igniter bootstrap script for the starter baseline",
+  "type": "task",
+  "updated_at": "2026-12-09T02:44:03Z"
+}
