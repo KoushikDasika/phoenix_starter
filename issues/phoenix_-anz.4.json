@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T19:26:45Z",
+  "description": "mix phoenix_starter.gen.lint: strict Credo with the built-in checks kept on, ExSlop, LexCredo, and working custom checks.",
+  "id": "phoenix_-anz.4",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "Lint generator",
+  "type": "task",
+  "updated_at": "2026-12-20T19:26:45Z"
+}
