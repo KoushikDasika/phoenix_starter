@@ -1,5 +1,5 @@
 {
-  "assignee": "Koushik Dasika",
+  "assignee": "",
   "blocked_by": [],
   "blocks": [],
   "created": "2026-12-09T02:44:03Z",
@@ -21,7 +21,7 @@
     }
   ],
   "priority": 2,
-  "status": "in_progress",
+  "status": "open",
   "title": "Add mix igniter bootstrap script for the starter baseline",
   "type": "task",
   "updated_at": "2026-12-20T21:14:04Z"
