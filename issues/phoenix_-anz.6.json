@@ -4,6 +4,7 @@
     "phoenix_-anz.5"
   ],
   "blocks": [],
+  "closed_at": "2026-12-20T19:51:35Z",
   "created": "2026-12-20T19:26:45Z",
   "description": "Installer archive that creates an app in one command, end-to-end test, README.",
   "id": "phoenix_-anz.6",
@@ -16,7 +17,7 @@
     }
   ],
   "priority": 2,
-  "status": "open",
+  "status": "closed",
   "title": "mix phoenix_starter.new and README",
   "type": "task",
   "updated_at": "2026-12-20T19:51:35Z"
