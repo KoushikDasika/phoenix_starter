@@ -1,6 +1,8 @@
 {
   "assignee": "",
-  "blocked_by": [],
+  "blocked_by": [
+    "phoenix_-anz.5"
+  ],
   "blocks": [],
   "created": "2026-12-20T19:26:45Z",
   "description": "Installer archive that creates an app in one command, end-to-end test, README.",
