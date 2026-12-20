@@ -6,9 +6,15 @@
   "description": "The repo becomes an Igniter-based package that generates a Phoenix app set up the way Koushik wants it. Installed from GitHub for now; not on Hex yet.\n\nDecisions (2026-12-20): convert this repo rather than keep a checked-in app; git dependency rather than Hex; stacked PRs, one per ticket.\n\nBuilt from main, not from PRs #2-#8. Those were deliberately left unmerged and are input, not a base. Defects found in them that must not be carried over:\n- PR 7: all four custom Credo checks are inert or crash (they read element 0 of Macro.prewalk, the AST, and compare :System with System). The explicit enabled: list also switches off every built-in Credo check, and LexCredo is never enabled.\n- PR 4: the production SSR bundle leaves react external, so Node cannot load it. Vite listens on all interfaces. The root layout links a default.css that does not exist.\n- PR 5: heroicons render as empty spans, daisyUI classes remain without daisyUI, the shadcn aliases point at missing paths, and the Counter store is rebuilt on every server round trip.\n- PR 8: patches only the repo it lives in; it does not generate an app.\n\nGenerators add files that are missing and never overwrite edited ones. Generated apps stand alone and do not depend on this package.",
   "id": "phoenix_-anz",
   "labels": [],
+  "comments": [
+    {
+      "text": "Stacked PRs: https://github.com/KoushikDasika/phoenix_starter/pull/9 https://github.com/KoushikDasika/phoenix_starter/pull/10 https://github.com/KoushikDasika/phoenix_starter/pull/11 https://github.com/KoushikDasika/phoenix_starter/pull/12 https://github.com/KoushikDasika/phoenix_starter/pull/13 https://github.com/KoushikDasika/phoenix_starter/pull/14. Merge in order, starting with #9. PRs #2-#8 are superseded but left open for Koushik to close.",
+      "timestamp": "2026-12-20T19:51:35Z"
+    }
+  ],
   "priority": 2,
   "status": "open",
   "title": "Turn phoenix_starter into a generator package",
   "type": "epic",
-  "updated_at": "2026-12-20T19:26:45Z"
+  "updated_at": "2026-12-20T19:51:35Z"
 }
