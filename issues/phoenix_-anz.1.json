@@ -4,6 +4,7 @@
   "blocks": [
     "phoenix_-anz.2"
   ],
+  "closed_at": "2026-12-20T19:51:35Z",
   "created": "2026-12-20T19:26:45Z",
   "description": "mix.exs as a library, shared template helper, mix phoenix_starter.install, and mix phoenix_starter.gen.toolchain (mise pins, justfile, ignore rules).",
   "id": "phoenix_-anz.1",
@@ -16,7 +17,7 @@
     }
   ],
   "priority": 2,
-  "status": "in_progress",
+  "status": "closed",
   "title": "Package skeleton and toolchain generator",
   "type": "task",
   "updated_at": "2026-12-20T19:51:35Z"
