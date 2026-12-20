@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T21:14:38Z",
+  "description": "Was part of phoenix_-b6n.6. Add ESLint (typescript-eslint, react-hooks) to the frontend generator, and run it from mix assets.check so mix precommit and just dev lint cover it.",
+  "id": "phoenix_-anz.10",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "Frontend lint in the generated app",
+  "type": "task",
+  "updated_at": "2026-12-20T21:14:38Z"
+}
