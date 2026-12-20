@@ -10,11 +10,15 @@
     {
       "text": "Work loop stopped: {:error, {:blocked, \"The verification runner must receive an authorized test-database endpoint and valid credentials.\", [\".gitignore\", \"mix.exs\", \"mix.lock\", \"lib/mix/tasks/starter.ignite.ex\", \"lib/phoenix_starter/bootstrap.ex\", \"test/phoenix_starter/bootstrap_test.exs\", \".gitignore\", \"config/test.exs\", \"mix.exs\", \"mix.lock\", \"lib/mix/tasks/starter.ignite.ex\", \"lib/phoenix_starter/bootstrap.ex\", \"test/phoenix_starter/bootstrap_test.exs\", \".gitignore\", \"config/test.exs\", \"mix.exs\", \"mix.lock\", \"lib/mix/tasks/starter.ignite.ex\", \"lib/phoenix_starter/bootstrap.ex\", \"test/phoenix_starter/bootstrap_test.exs\", \".gitignore\", \"config/test.exs\", \"mix.exs\", \"mix.lock\", \"lib/mix/tasks/starter.ignite.ex\", \"lib/phoenix_starter/bootstrap.ex\", \"test/phoenix_starter/bootstrap_test.exs\"]}}\ngit branch --show-current: {:ok, \"hh/phoenix_-74g\"}\ngit rev-parse HEAD: {:ok, \"02a4019a0b89f2dc4bcfec46843bea8e678f0fbd\"}\ngit status --short: {:ok, \"M .gitignore\\n M config/test.exs\\n M mix.exs\\n M mix.lock\\n?? lib/mix/\\n?? lib/phoenix_starter/bootstrap.ex\\n?? test/phoenix_starter/\"}\nWorktree: /home/halcyonicstorm/git/phoenix_starter/.hooray/worktrees/phoenix_-74g",
       "timestamp": "2026-12-09T03:13:16Z"
+    },
+    {
+      "text": "Superseded by epic phoenix_-anz. This ticket patched only the repo it lived in, and its approach (regex edits to user files) overwrote edited values. The new generators only add missing files. Left open: Koushik decides whether to close it and PR #8.",
+      "timestamp": "2026-12-20T19:51:35Z"
     }
   ],
   "priority": 2,
   "status": "in_progress",
   "title": "Add mix igniter bootstrap script for the starter baseline",
   "type": "task",
-  "updated_at": "2026-12-09T03:13:16Z"
+  "updated_at": "2026-12-20T19:51:35Z"
 }
