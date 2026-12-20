@@ -14,11 +14,15 @@
     {
       "text": "Superseded by epic phoenix_-anz. This ticket patched only the repo it lived in, and its approach (regex edits to user files) overwrote edited values. The new generators only add missing files. Left open: Koushik decides whether to close it and PR #8.",
       "timestamp": "2026-12-20T19:51:35Z"
+    },
+    {
+      "text": "Pull request https://github.com/KoushikDasika/phoenix_starter/pull/8 was closed without merging. The ticket is open again.",
+      "timestamp": "2026-12-20T21:14:04Z"
     }
   ],
   "priority": 2,
   "status": "in_progress",
   "title": "Add mix igniter bootstrap script for the starter baseline",
   "type": "task",
-  "updated_at": "2026-12-20T19:51:35Z"
+  "updated_at": "2026-12-20T21:14:04Z"
 }
