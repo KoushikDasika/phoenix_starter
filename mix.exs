@@ -24,6 +24,7 @@ defmodule PhoenixStarter.MixProject do
   defp deps do
     [
       {:igniter, "~> 0.9"},
+      {:nimble_options, "~> 1.1"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:ex_slop, "~> 0.4.5", only: [:dev, :test], runtime: false},
       {:phx_new, "~> 1.8", only: :test, runtime: false}

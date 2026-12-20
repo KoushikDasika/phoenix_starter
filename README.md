@@ -71,9 +71,7 @@ mix phoenix_starter.new ../scratch_app --source ~/git/phoenix_starter
 ```
 
 The installer reads its options with `OptionParser` in strict mode, so a misspelt
-option is an error. The generators declare theirs in Igniter's task schema, which
-also uses `OptionParser`. The package does not use NimbleOptions. It is in
-`mix.lock` only because Req, which Igniter uses, depends on it.
+option is an error.
 
 To update the installer, run the `mix archive.install github ...` command again.
 
@@ -111,6 +109,12 @@ to skip the question. Remove the package from `mix.exs` afterwards.
 | `phoenix_starter.gen.agents` | Tidewave, `.mcp.json`, `CLAUDE.md`, conventions in `AGENTS.md` | `--yes` |
 
 `mix help <task>` shows the same information.
+
+Each generator declares its options as a
+[NimbleOptions](https://hexdocs.pm/nimble_options) schema. The schema gives the
+defaults, checks the values (`--db-port 70000` is an error) and writes the
+options section of `mix help`. Igniter's `OptionParser` switches are derived from
+it.
 
 ### Running a generator again
 
@@ -369,7 +373,9 @@ phoenix_starter/
 │   ├── mix/tasks/
 │   │   ├── phoenix_starter.install.ex         runs every generator
 │   │   └── phoenix_starter.gen.*.ex           one file per generator
-│   └── phoenix_starter/files.ex               copies template folders
+│   └── phoenix_starter/
+│       ├── files.ex                           copies template folders
+│       └── options.ex                         NimbleOptions schemas for task options
 ├── priv/templates/                            one folder per generator
 │   ├── toolchain/
 │   ├── postgres/
@@ -382,6 +388,7 @@ phoenix_starter/
 └── test/
     ├── mix/tasks/                             one test per generator
     ├── credo/checks_test.exs                  the Credo checks in the templates
+    ├── phoenix_starter/options_test.exs
     ├── e2e_test.exs                           creates and checks a real app
     └── support/
 ```

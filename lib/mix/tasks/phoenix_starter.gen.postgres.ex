@@ -1,4 +1,6 @@
 defmodule Mix.Tasks.PhoenixStarter.Gen.Postgres do
+  @schema [db_port: PhoenixStarter.Options.db_port()]
+
   @shortdoc "Adds a Docker Compose PostgreSQL for development and tests"
   @moduledoc """
   #{@shortdoc}
@@ -10,29 +12,29 @@ defmodule Mix.Tasks.PhoenixStarter.Gen.Postgres do
 
   ## Options
 
-    * `--db-port` - host port to publish on. Defaults to 5434. Give each app its
-      own port if you run several at once.
+  #{PhoenixStarter.Options.docs(@schema)}
   """
   use Igniter.Mix.Task
 
   alias Igniter.Project.Config
-  alias PhoenixStarter.Files
+  alias PhoenixStarter.{Files, Options}
 
-  @default_port 5434
+  # The port in priv/templates/postgres/compose.yml.
+  @template_port 5434
 
   @impl Igniter.Mix.Task
   def info(_argv, _composing_task) do
-    %Igniter.Mix.Task.Info{group: :phoenix_starter, schema: [db_port: :integer]}
+    %Igniter.Mix.Task.Info{group: :phoenix_starter, schema: Options.switches(@schema)}
   end
 
   @impl Igniter.Mix.Task
   def igniter(igniter) do
-    port = igniter.args.options[:db_port] || @default_port
+    port = Options.validate!(igniter.args.options, @schema)[:db_port]
     app = Files.app(igniter)
     repo = Module.concat(app.module, Repo)
 
     igniter
-    |> Files.copy_tree("postgres", replace: [{"#{@default_port}", "#{port}"}])
+    |> Files.copy_tree("postgres", replace: [{"#{@template_port}", "#{port}"}])
     |> Config.configure_new("dev.exs", app.name, [repo, :port], port)
     |> Config.configure_new("test.exs", app.name, [repo, :port], port)
   end

@@ -1,4 +1,7 @@
 defmodule Mix.Tasks.PhoenixStarter.Install do
+  # Options for the generators it runs. Each generator validates its own.
+  @schema [db_port: PhoenixStarter.Options.db_port()]
+
   @shortdoc "Applies every Phoenix Starter generator to this app"
   @moduledoc """
   #{@shortdoc}
@@ -10,7 +13,7 @@ defmodule Mix.Tasks.PhoenixStarter.Install do
 
   ## Options
 
-    * `--db-port` - host port for the development database. Defaults to 5434.
+  #{PhoenixStarter.Options.docs(@schema)}
   """
   use Igniter.Mix.Task
 
@@ -28,7 +31,7 @@ defmodule Mix.Tasks.PhoenixStarter.Install do
       group: :phoenix_starter,
       example: "mix phoenix_starter.install --db-port 5440",
       composes: @generators,
-      schema: [db_port: :integer],
+      schema: PhoenixStarter.Options.switches(@schema),
       only: [:dev],
       runtime: false
     }
@@ -36,6 +39,7 @@ defmodule Mix.Tasks.PhoenixStarter.Install do
 
   @impl Igniter.Mix.Task
   def igniter(igniter) do
+    PhoenixStarter.Options.validate!(igniter.args.options, @schema)
     Enum.reduce(@generators, igniter, &Igniter.compose_task(&2, &1))
   end
 end
