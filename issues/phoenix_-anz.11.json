@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T21:18:35Z",
+  "description": "PRs #10-#14 were merged into their parent stack branches, not main, so main has only the toolchain generator. Open a PR from the top stack branch (phoenix_-anz.6/new-app-installer, identical to the tested tree) to main. Then rewrite README.md to document usage, every option, what each generator installs, the generated app's layout and this repo's layout. Both PRs target main.",
+  "id": "phoenix_-anz.11",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "README for the package, and land generators 2-6 on main",
+  "type": "task",
+  "updated_at": "2026-12-20T21:18:35Z"
+}
