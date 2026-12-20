@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T21:42:33Z",
+  "description": "Each task declares its options as a NimbleOptions schema. The schema gives defaults, validation (for example --db-port must be 1-65535) and the Options section of the moduledoc; Igniter's OptionParser switches are derived from it. OptionParser still turns argv into keywords. The phoenix_starter.new archive cannot carry dependencies, so it loads NimbleOptions with Mix.install at runtime (user's choice), skipping that when NimbleOptions is already loaded. Update the README paragraph about options.",
+  "id": "phoenix_-anz.12",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "Validate task options with NimbleOptions",
+  "type": "task",
+  "updated_at": "2026-12-20T21:42:33Z"
+}
