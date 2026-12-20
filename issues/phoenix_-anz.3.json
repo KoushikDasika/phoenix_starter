@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T19:26:45Z",
+  "description": "mix phoenix_starter.gen.frontend: Vite, Tailwind v4, shadcn, live_react islands with working dev and production SSR, heroicons, Counter example.",
+  "id": "phoenix_-anz.3",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "Frontend generator",
+  "type": "task",
+  "updated_at": "2026-12-20T19:26:45Z"
+}
