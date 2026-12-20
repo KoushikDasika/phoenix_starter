@@ -18,11 +18,15 @@
     {
       "text": "Delivery shape for this epic, per the user's instruction \"make a PR per ticket, keep going until the entire epic is done\":\n\n- One PR per phase ticket, ten total, stacked. Phase N's branch is cut from Phase N-1's branch, not from `main`, because each phase builds on the previous phase's files. `main` stays at the bootstrap until the user merges.\n- Branch naming: `phoenix-b6n-\u003cN\u003e-\u003cslug\u003e`, matching the existing `phoenix-b6n-0-bootstrap`.\n- Each PR is opened non-draft against `main` with a body that states the phase, the commits it contains, the verification actually run, and any deviation. The user merges; nobody force-pushes, resets hard, or merges for them.\n- Because the phases are stacked, a phase cannot start until the previous phase's commits exist on a pushed branch. The orchestrator queues them one at a time in dependency order: `phoenix_-b6n.1` first, then `.2` through `.10` as each lands.\n- `origin` is `github.com/KoushikDasika/phoenix_starter` and the user has `gh` authenticated, so publication is available for every phase. A missing remote is no longer an excuse for local-only work.",
       "timestamp": "2026-12-05T23:22:12Z"
+    },
+    {
+      "text": "Replaced by phoenix_-anz. The open phases were closed; the work not yet done was re-filed as phoenix_-anz.7 (browser spec), phoenix_-anz.8 (release image), phoenix_-anz.9 (usage-rule Credo checks and review skill) and phoenix_-anz.10 (ESLint).",
+      "timestamp": "2026-12-20T21:14:38Z"
     }
   ],
   "priority": 2,
   "status": "open",
   "title": "Starter scaffold — Phoenix 1.8, LiveView, and SSR React islands",
   "type": "epic",
-  "updated_at": "2026-12-05T23:22:12Z"
+  "updated_at": "2026-12-20T21:14:38Z"
 }
