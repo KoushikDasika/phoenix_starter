@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T19:26:45Z",
+  "description": "Installer archive that creates an app in one command, end-to-end test, README.",
+  "id": "phoenix_-anz.6",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "mix phoenix_starter.new and README",
+  "type": "task",
+  "updated_at": "2026-12-20T19:26:45Z"
+}
