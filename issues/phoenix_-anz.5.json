@@ -6,6 +6,7 @@
   "blocks": [
     "phoenix_-anz.6"
   ],
+  "closed_at": "2026-12-20T19:51:35Z",
   "created": "2026-12-20T19:26:45Z",
   "description": "mix phoenix_starter.gen.agents: Tidewave, .mcp.json, CLAUDE.md, no-dotenv rule in AGENTS.md.",
   "id": "phoenix_-anz.5",
@@ -18,7 +19,7 @@
     }
   ],
   "priority": 2,
-  "status": "open",
+  "status": "closed",
   "title": "Agent tooling generator",
   "type": "task",
   "updated_at": "2026-12-20T19:51:35Z"
