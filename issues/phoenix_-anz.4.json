@@ -1,6 +1,8 @@
 {
   "assignee": "",
-  "blocked_by": [],
+  "blocked_by": [
+    "phoenix_-anz.3"
+  ],
   "blocks": [],
   "created": "2026-12-20T19:26:45Z",
   "description": "mix phoenix_starter.gen.lint: strict Credo with the built-in checks kept on, ExSlop, LexCredo, and working custom checks.",
