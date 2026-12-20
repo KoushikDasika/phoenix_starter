@@ -7,9 +7,15 @@
   "id": "phoenix_-anz.11",
   "labels": [],
   "parent": "phoenix_-anz",
+  "comments": [
+    {
+      "text": "PR #15 lands the stack (#10-#14) on main. PR #16 is the README, built on #15, so merge #15 first. mix precommit passes.",
+      "timestamp": "2026-12-20T21:22:28Z"
+    }
+  ],
   "priority": 2,
   "status": "in_progress",
   "title": "README for the package, and land generators 2-6 on main",
   "type": "task",
-  "updated_at": "2026-12-20T21:18:35Z"
+  "updated_at": "2026-12-20T21:22:28Z"
 }
