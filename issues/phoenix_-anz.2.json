@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T19:26:45Z",
+  "description": "mix phoenix_starter.gen.postgres: compose.yml with PostgreSQL 18 on loopback, --db-port, repo config, just recipes.",
+  "id": "phoenix_-anz.2",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "Postgres generator",
+  "type": "task",
+  "updated_at": "2026-12-20T19:26:45Z"
+}
