@@ -4,12 +4,16 @@ defmodule Mix.Tasks.PhoenixStarter.InstallTest do
   @task "phoenix_starter.install"
 
   setup_all do
-    %{installed: generate(phoenix_app(), @task)}
+    %{installed: generate(phoenix_app(), @task, ["--db-port", "5440"])}
   end
 
   test "applies cleanly to a new app", %{installed: app} do
     assert app.issues == []
     assert app.warnings == []
+  end
+
+  test "passes options on to the generators", %{installed: app} do
+    assert read(app, "compose.yml") =~ "5440"
   end
 
   test "leaves no template names behind", %{installed: app} do
