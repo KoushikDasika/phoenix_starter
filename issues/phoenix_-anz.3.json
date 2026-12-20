@@ -1,6 +1,8 @@
 {
   "assignee": "",
-  "blocked_by": [],
+  "blocked_by": [
+    "phoenix_-anz.2"
+  ],
   "blocks": [],
   "created": "2026-12-20T19:26:45Z",
   "description": "mix phoenix_starter.gen.frontend: Vite, Tailwind v4, shadcn, live_react islands with working dev and production SSR, heroicons, Counter example.",
