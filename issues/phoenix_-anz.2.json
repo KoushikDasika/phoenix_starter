@@ -6,6 +6,7 @@
   "blocks": [
     "phoenix_-anz.3"
   ],
+  "closed_at": "2026-12-20T19:51:35Z",
   "created": "2026-12-20T19:26:45Z",
   "description": "mix phoenix_starter.gen.postgres: compose.yml with PostgreSQL 18 on loopback, --db-port, repo config, just recipes.",
   "id": "phoenix_-anz.2",
@@ -18,7 +19,7 @@
     }
   ],
   "priority": 2,
-  "status": "open",
+  "status": "closed",
   "title": "Postgres generator",
   "type": "task",
   "updated_at": "2026-12-20T19:51:35Z"
