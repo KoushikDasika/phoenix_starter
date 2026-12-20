@@ -1,7 +1,9 @@
 {
   "assignee": "",
   "blocked_by": [],
-  "blocks": [],
+  "blocks": [
+    "phoenix_-anz.2"
+  ],
   "created": "2026-12-20T19:26:45Z",
   "description": "mix.exs as a library, shared template helper, mix phoenix_starter.install, and mix phoenix_starter.gen.toolchain (mise pins, justfile, ignore rules).",
   "id": "phoenix_-anz.1",

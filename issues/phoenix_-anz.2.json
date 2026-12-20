@@ -1,6 +1,8 @@
 {
   "assignee": "",
-  "blocked_by": [],
+  "blocked_by": [
+    "phoenix_-anz.1"
+  ],
   "blocks": [],
   "created": "2026-12-20T19:26:45Z",
   "description": "mix phoenix_starter.gen.postgres: compose.yml with PostgreSQL 18 on loopback, --db-port, repo config, just recipes.",
