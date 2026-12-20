@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T21:14:38Z",
+  "description": "Was phoenix_-b6n.7. Have the generators add one Playwright spec under e2e/ that loads the home page, clicks the Counter and checks #server-count, plus a just dev e2e recipe and Chromium setup in just dev setup. Then run that spec from this package's end-to-end test: the dev-mode Vite bug (assets/react shadowing the react package) got past every check except a manual browser run.",
+  "id": "phoenix_-anz.7",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "Browser spec in the generated app",
+  "type": "task",
+  "updated_at": "2026-12-20T21:14:38Z"
+}
