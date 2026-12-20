@@ -18,6 +18,7 @@ defmodule Mix.Tasks.PhoenixStarter.Install do
     phoenix_starter.gen.toolchain
     phoenix_starter.gen.postgres
     phoenix_starter.gen.frontend
+    phoenix_starter.gen.lint
   )
 
   @impl Igniter.Mix.Task
