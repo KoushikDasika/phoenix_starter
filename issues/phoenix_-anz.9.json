@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T21:14:38Z",
+  "description": "Was phoenix_-b6n.11. Turn the Phoenix usage rules in the generated AGENTS.md that can be checked statically into project Credo checks (forbidden modules, deprecated LiveView APIs, HEEx rules in ~H, Process.sleep in tests), put the rest in a review skill, and trim AGENTS.md to match. First check what LexCredo and ExSlop already cover.",
+  "id": "phoenix_-anz.9",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "Credo checks and a review skill for the AGENTS.md usage rules",
+  "type": "task",
+  "updated_at": "2026-12-20T21:14:38Z"
+}
