@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T19:26:45Z",
+  "description": "mix phoenix_starter.gen.agents: Tidewave, .mcp.json, CLAUDE.md, no-dotenv rule in AGENTS.md.",
+  "id": "phoenix_-anz.5",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "Agent tooling generator",
+  "type": "task",
+  "updated_at": "2026-12-20T19:26:45Z"
+}
