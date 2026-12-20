@@ -1,0 +1,15 @@
+{
+  "assignee": "",
+  "blocked_by": [],
+  "blocks": [],
+  "created": "2026-12-20T21:14:38Z",
+  "description": "Was phoenix_-b6n.9. Generate a Dockerfile (phx.gen.release --docker, adapted) with Node 26 in the runtime image for SSR, a prod Compose profile, and just prod build/up/migrate/down. The SSR bundle is already self-contained (priv/react-components/server.mjs), so the runtime needs no node_modules. Secrets come from the environment only, never an env_file.",
+  "id": "phoenix_-anz.8",
+  "labels": [],
+  "parent": "phoenix_-anz",
+  "priority": 2,
+  "status": "open",
+  "title": "Release image generator",
+  "type": "task",
+  "updated_at": "2026-12-20T21:14:38Z"
+}
