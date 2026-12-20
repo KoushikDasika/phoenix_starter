@@ -1,0 +1,16 @@
+/_build/
+/deps/
+/doc/
+/tmp/
+/installer/_build/
+erl_crash.dump
+*.ez
+*.tar
+
+# Project-local Mix archives (see mise.toml)
+/.mix/
+mise.local.toml
+
+# Dotenv files are not used here
+.env
+.env.*

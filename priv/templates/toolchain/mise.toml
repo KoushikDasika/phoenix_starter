@@ -1,0 +1,12 @@
+# Run `mise trust && mise install` once. Personal extras go in mise.local.toml.
+[tools]
+erlang = "29.0.3"
+elixir = "1.20.2-otp-29"
+node = "26"
+just = "1.52.0"
+"github:jallum/beadwork" = "0.13.3"
+"github:expert-lsp/expert" = "latest"
+
+[env]
+# Keep Hex separate from copies built for another Elixir version.
+MIX_ARCHIVES = "{{config_root}}/.mix/archives"

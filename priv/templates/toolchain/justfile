@@ -1,0 +1,4 @@
+set dotenv-load := false
+
+# Development commands: `just --list dev`
+mod dev "just/dev.just"
