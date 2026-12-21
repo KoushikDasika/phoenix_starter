@@ -29,4 +29,10 @@ defmodule Mix.Tasks.PhoenixStarter.InstallTest do
     paths = Rewrite.paths(app.rewrite)
     refute Enum.any?(paths, &String.starts_with?(Path.basename(&1), ".env"))
   end
+
+  test "rejects a --db-port that is not a port before running any generator" do
+    assert_raise Mix.Error, ~r/Invalid --db-port/, fn ->
+      generate(phoenix_app(), @task, ["--db-port", "70000"])
+    end
+  end
 end

@@ -18,4 +18,14 @@ defmodule Mix.Tasks.PhoenixStarter.Gen.PostgresTest do
     assert read(app, "config/dev.exs") =~ "port: 5440"
     assert read(app, "config/test.exs") =~ "port: 5440"
   end
+
+  test "rejects a --db-port that is not a port" do
+    app = phoenix_app()
+
+    for port <- ["0", "65536"] do
+      assert_raise Mix.Error, ~r/Invalid --db-port: expected one of 1\.\.65535/, fn ->
+        generate(app, @task, ["--db-port", port])
+      end
+    end
+  end
 end
