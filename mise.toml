@@ -13,4 +13,4 @@ rtk = "1.0.1"
 
 [env]
 # A version manager's archives hold a Hex built for another Elixir.
-MIX_ARCHIVES = "false"
+MIX_ARCHIVES = false
