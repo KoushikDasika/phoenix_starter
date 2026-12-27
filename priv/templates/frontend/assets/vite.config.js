@@ -10,7 +10,7 @@ export default defineConfig(({ command, isSsrBuild }) => ({
   base: command === "build" ? "/assets" : undefined,
   publicDir: false,
   plugins: [react(), liveReact(), tailwindcss()],
-  // Loopback only. config/dev.exs expects exactly this address.
+  // config/dev.exs expects Vite on exactly this address.
   server: {
     host: "127.0.0.1",
     port: 5173,

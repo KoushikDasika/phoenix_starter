@@ -4,7 +4,7 @@ Creates a Phoenix app that is already set up the way I like it:
 
 - Phoenix 1.8 and LiveView, with React islands rendered on the server
 - Vite, Tailwind v4, shadcn and Zustand
-- PostgreSQL 18 in Docker Compose
+- Phoenix, Vite and PostgreSQL 18 in Docker Compose
 - Tool versions pinned with mise, and `just` commands
 - Strict Credo, with extra checks for tests and processes
 - Tidewave and instructions for coding agents
@@ -44,6 +44,25 @@ mise exec -- just dev up
 Open <http://localhost:4000>. If mise is activated in your shell, you can leave
 out `mise exec --`.
 
+`just dev up` runs the database, Phoenix and Vite in Docker. To run the server on
+your machine instead, see [Phoenix and Vite in Docker](#phoenix-and-vite-in-docker).
+
+### Choose the directory
+
+The argument is the directory to create the app in, as with `mix phx.new`:
+
+```sh
+mix phoenix_starter.new PATH [--module MODULE] [--app APP]
+
+mix phoenix_starter.new ~/projects/my_app   # anywhere on disk
+mix phoenix_starter.new . --app my_app      # the current directory
+```
+
+The app name comes from the last part of the path, unless you pass `--app`. If
+the directory exists, you are asked before it is used.
+
+### What it does
+
 `mix phoenix_starter.new` does four things:
 
 1. Runs `mix phx.new my_app --no-assets --no-install`.
@@ -52,6 +71,8 @@ out `mise exec --`.
 3. Removes the package again, unlocks the dependencies it brought in and formats
    the code. The finished app does not depend on this package.
 4. Runs `git init` and commits everything as "Create app with phoenix_starter".
+   If the directory is already inside a Git repository, it skips this step and
+   leaves the files for you to commit.
 
 ### Options
 
@@ -105,6 +126,7 @@ to skip the question. Remove the package from `mix.exs` afterwards.
 | `phoenix_starter.gen.toolchain` | mise, `just` commands, README, ignore rules | `--yes` |
 | `phoenix_starter.gen.postgres` | `compose.yml` and the repo port | `--db-port`, `--yes` |
 | `phoenix_starter.gen.frontend` | Vite, Tailwind, shadcn, React islands, home page | `--yes` |
+| `phoenix_starter.gen.docker` | A Compose service for Phoenix and Vite; needs the two above | `--yes` |
 | `phoenix_starter.gen.lint` | Credo, ExSlop, LexCredo, checks in `credo/` | `--yes` |
 | `phoenix_starter.gen.agents` | Tidewave, `.mcp.json`, `CLAUDE.md`, conventions in `AGENTS.md` | `--yes` |
 
@@ -188,6 +210,36 @@ a PostgreSQL installed on your machine. `--db-port` changes the port, and the de
 and test repos are configured to match. A named volume keeps the data between
 runs.
 
+### Phoenix and Vite in Docker
+
+`docker/development` holds a Dockerfile, its entrypoint and a Compose file for the
+`app` service. The root `compose.yml` includes that file, so `just dev up`
+runs the database, Phoenix and Vite.
+
+To run Phoenix and Vite on your machine instead, stop the containers, then use
+`just dev services-up` for the database and `just dev server`. The two cannot run
+at the same time, because both use ports 4000 and 5173.
+
+- The code is mounted at `/app`, so edits reload as usual. `_build`, `deps` and
+  `node_modules` are volumes, kept apart from the copies on your machine.
+- On every start, the entrypoint installs the dependencies, creates and migrates
+  the database and runs `mix phx.server`.
+- The container runs as your user ID. `just dev up` passes it on; with
+  plain `docker compose up` it is 1000 unless you set `HOST_UID`.
+- Compose sets `DB_HOST`, `DB_PORT` and `BIND_IP`. Without them, the config falls
+  back to the values for running on your machine.
+- Ports are published on 127.0.0.1 only.
+- Tidewave refuses requests that come in through Docker, because they are not from
+  localhost inside the container. Use `just dev server` when an agent needs it, or
+  pass `allow_remote_access: true` to `plug Tidewave` after reading its
+  [security notes](https://tidewave.hexdocs.pm/security.html).
+
+```sh
+docker compose exec app mix test
+docker compose exec app iex --sname shell --remsh backend
+docker compose exec app npm install --prefix assets <package>
+```
+
 ### Pinned tools with mise, and `just` commands
 
 `mise.toml` pins Erlang, Elixir, Node and `just`, so everyone on the project uses
@@ -202,19 +254,20 @@ The `justfile` puts the everyday commands in one place:
 | Command | What it does |
 | --- | --- |
 | `just dev setup` | Install tools and dependencies, start and create the database, build the assets |
-| `just dev up` | Start the server |
+| `just dev up` | Run the database, Phoenix and Vite in Docker |
+| `just dev server` | Start Phoenix and Vite on this machine instead |
 | `just dev shell` | Open IEx with the app loaded |
 | `just dev test` | Run the Elixir tests; arguments are passed on |
 | `just dev test-frontend` | Type-check the frontend and run its tests |
 | `just dev lint` | Compile without warnings, check formatting, run strict Credo |
 | `just dev services-up` | Start the database and wait until it is healthy |
-| `just dev services-down` | Stop the database and keep its data |
+| `just dev services-down` | Stop everything in Docker and keep the data |
 
 `just --list dev` lists them.
 
 ### No `.env` files
 
-Development settings live in `config/` and `compose.yml`. Production settings
+Development settings live in `config/` and the Compose files. Production settings
 are read from the process environment in `config/runtime.exs`, as `phx.new` sets
 up. `just` is told not to load `.env` files, Git ignores `.env` and `.env.*`, and
 the agent instructions say not to create them.
@@ -294,6 +347,14 @@ so the generator replaces them with versions that pass.
   `/priv/react-components/` to `.gitignore`.
 - Runs `npm install` in `assets` when it is done.
 
+### `phoenix_starter.gen.docker`
+
+- Adds `Dockerfile`, `entrypoint.sh` and `compose.yml` in `docker/development`.
+- Includes that Compose file in the root `compose.yml`.
+- Makes the repo's `hostname` and `port` in `config/dev.exs` and
+  `config/test.exs` read `DB_HOST` and `DB_PORT`.
+- Makes the endpoint's `ip` in `config/dev.exs` and Vite's `host` read `BIND_IP`.
+
 ### `phoenix_starter.gen.lint`
 
 - Adds `credo`, `ex_slop` and `lex_credo` as dev and test dependencies.
@@ -318,7 +379,11 @@ my_app/
 ├── CLAUDE.md                  @AGENTS.md
 ├── .mcp.json                  Tidewave for Claude Code
 ├── .credo.exs                 strict Credo with the extra checks
-├── compose.yml                PostgreSQL 18
+├── compose.yml                PostgreSQL 18; includes the file below
+├── docker/development/        Phoenix and Vite in Docker
+│   ├── compose.yml
+│   ├── Dockerfile
+│   └── entrypoint.sh
 ├── mise.toml                  pinned tool versions
 ├── justfile                   loads just/dev.just as `just dev ...`
 ├── just/
@@ -380,6 +445,7 @@ phoenix_starter/
 │   ├── toolchain/
 │   ├── postgres/
 │   ├── frontend/
+│   ├── docker/
 │   ├── lint/
 │   └── agents/
 ├── installer/                                 the phoenix_starter.new archive
@@ -416,11 +482,11 @@ You need [mise](https://mise.jdx.dev), and Docker for the end-to-end test.
 mise install
 just dev test   # generators and Credo checks, in memory
 just dev lint
-just dev e2e    # creates a real app and runs its checks, about two minutes
+just dev e2e    # creates a real app and runs its checks, about three minutes
 mix precommit   # test and lint
 ```
 
 The end-to-end test creates an app with `--source` and `--db-port 5499`. It
 starts the app's database and runs its lint, Elixir tests and frontend checks. It
-builds the assets and renders the counter with the production Node bundle. Then
+loads the home page from the app's Docker container. It builds the assets and renders the counter with the production Node bundle. Then
 it runs the installer a second time and checks that nothing changes.

@@ -9,10 +9,10 @@ defmodule PhoenixStarter.E2ETest do
   alias Mix.Tasks.PhoenixStarter.New
 
   @moduletag :e2e
-  @moduletag :tmp_dir
   @moduletag timeout: :timer.minutes(15)
 
   @db_port "5499"
+  @container "phoenix_starter_e2e_app"
   @render """
   import("./priv/react-components/server.mjs").then(({ render }) =>
     console.log(render("Counter", { initialCount: 7 }, {})));
@@ -20,21 +20,27 @@ defmodule PhoenixStarter.E2ETest do
 
   Code.require_file("../installer/lib/mix/tasks/phoenix_starter.new.ex", __DIR__)
 
-  test "a new app passes its own checks and can be generated again", %{tmp_dir: tmp_dir} do
+  test "a new app passes its own checks and can be generated again" do
+    # Outside this repo: the installer only commits when it is not inside one.
+    tmp_dir = Path.join(System.tmp_dir!(), "phoenix_starter_e2e_#{System.os_time()}")
     app = Path.join(tmp_dir, "e2e_app")
-    New.run([app, "--db-port", @db_port, "--source", File.cwd!()])
 
     on_exit(fn ->
-      System.cmd("docker", ~w(compose down --volumes), cd: app, stderr_to_stdout: true)
+      down = ~w(compose down --volumes --remove-orphans --rmi local)
+      if File.dir?(app), do: System.cmd("docker", down, cd: app, stderr_to_stdout: true)
+      File.rm_rf!(tmp_dir)
     end)
 
-    run!(app, "docker", ~w(compose up --detach --wait))
+    New.run([app, "--db-port", @db_port, "--source", File.cwd!()])
+    run!(app, "docker", ~w(compose up --detach --wait postgres))
 
     run!(app, "mix", ["lint"])
     run!(app, "mix", ["test"])
     run!(app, "mix", ["assets.check"])
     run!(app, "mix", ["assets.build"])
     assert run!(app, "node", ["--eval", @render]) =~ ">7</output>"
+
+    assert docker_home_page(app) =~ ">0</output>"
 
     refute File.read!(Path.join(app, "mix.exs")) =~ "phoenix_starter"
     assert run!(app, "git", ["status", "--porcelain"]) == ""
@@ -44,6 +50,16 @@ defmodule PhoenixStarter.E2ETest do
     run!(app, "mix", ["deps.get"])
     run!(app, "mix", ["phoenix_starter.install", "--yes", "--db-port", @db_port])
     assert run!(app, "git", ["diff", "--", ".", ":!mix.exs", ":!mix.lock"]) == ""
+  end
+
+  # `run` does not publish ports, so this works while another app uses port 4000.
+  defp docker_home_page(app) do
+    {uid, 0} = System.cmd("id", ["-u"])
+    run!(app, "docker", ["compose", "build", "--build-arg", "UID=#{String.trim(uid)}", "app"])
+    run!(app, "docker", ~w(compose run --detach --name #{@container} app))
+
+    curl = ~w(curl --silent --fail --retry 100 --retry-delay 3 --retry-all-errors)
+    run!(app, "docker", ["exec", @container] ++ curl ++ ["http://localhost:4000"])
   end
 
   defp add_generators!(app) do

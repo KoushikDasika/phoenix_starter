@@ -12,6 +12,14 @@ defmodule Mix.Tasks.PhoenixStarter.Gen.ToolchainTest do
     assert read(app, "README.md") =~ "# DemoApp"
   end
 
+  test "runs everything in Docker with `just dev up`, and only the database for `setup`" do
+    recipes = phoenix_app() |> generate(@task) |> read("just/dev.just")
+
+    assert recipes =~ ~r/^up:\n(    .*\n)+?    .*docker compose up --build$/m
+    assert recipes =~ ~r/^server:\n    mise exec -- mix phx.server$/m
+    assert recipes =~ ~r/^setup:\n(    .*\n)+?    docker compose up -d --wait postgres$/m
+  end
+
   test "ignores dotenv files and keeps the existing rules" do
     rules = phoenix_app() |> generate(@task) |> read(".gitignore") |> String.split("\n")
 

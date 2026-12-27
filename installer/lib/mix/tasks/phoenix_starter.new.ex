@@ -3,11 +3,21 @@ defmodule Mix.Tasks.PhoenixStarter.New do
   @moduledoc """
   #{@shortdoc}
 
-      mix phoenix_starter.new my_app
-      mix phoenix_starter.new my_app --db-port 5440
+      mix phoenix_starter.new PATH [--module MODULE] [--app APP]
+
+  Creates the app in the directory `PATH`, as `mix phx.new` does. The application
+  and module names come from the last part of the path, unless `--module` or
+  `--app` is given. If the directory exists, you are asked before it is used.
 
   Runs `mix phx.new`, applies every Phoenix Starter generator, and makes a first
-  commit. The finished app does not depend on this package.
+  commit. Inside an existing Git repository, the files are left uncommitted. The
+  finished app does not depend on this package.
+
+  ## Examples
+
+      mix phoenix_starter.new my_app
+      mix phoenix_starter.new ~/projects/my_app --db-port 5440
+      mix phoenix_starter.new . --app my_app
 
   Needs the Phoenix installer (`mix archive.install hex phx_new`), Node and Git.
 
@@ -26,8 +36,17 @@ defmodule Mix.Tasks.PhoenixStarter.New do
 
   @impl Mix.Task
   def run(argv) do
-    {opts, path} = parse!(argv)
+    case OptionParser.parse!(argv, strict: @switches) do
+      {_opts, []} -> Mix.Task.run("help", ["phoenix_starter.new"])
+      {opts, [path]} -> create(Path.expand(path), opts)
+      {_opts, _paths} -> Mix.raise("Expected one path, as in: mix phoenix_starter.new my_app")
+    end
+  end
+
+  defp create(path, opts) do
     check_requirements!()
+    # Before phx.new, which may run `git init` itself.
+    in_repo? = in_git_repo?(path)
 
     Mix.Task.run("phx.new", phx_new_args(path, opts))
     with_generators(path, opts, fn -> mix!(path, install_args(opts)) end)
@@ -35,7 +54,7 @@ defmodule Mix.Tasks.PhoenixStarter.New do
     mix!(path, ["deps.get"])
     mix!(path, ["deps.clean", "--unlock", "--unused"])
     mix!(path, ["format"])
-    commit!(path)
+    unless in_repo?, do: commit!(path)
 
     Mix.shell().info("""
 
@@ -46,13 +65,6 @@ defmodule Mix.Tasks.PhoenixStarter.New do
         mise exec -- just dev setup
         mise exec -- just dev up
     """)
-  end
-
-  defp parse!(argv) do
-    case OptionParser.parse!(argv, strict: @switches) do
-      {opts, [path]} -> {opts, path}
-      {_opts, _args} -> Mix.raise("Expected one path, as in: mix phoenix_starter.new my_app")
-    end
   end
 
   defp check_requirements! do
@@ -102,6 +114,15 @@ defmodule Mix.Tasks.PhoenixStarter.New do
     end
 
     File.write!(file, Regex.replace(pattern, contents, fun, global: false))
+  end
+
+  # `path` may not exist yet, so look from its closest parent that does.
+  defp in_git_repo?(path) do
+    if File.dir?(path) do
+      match?({_, 0}, System.cmd("git", ["rev-parse"], cd: path, stderr_to_stdout: true))
+    else
+      path |> Path.dirname() |> in_git_repo?()
+    end
   end
 
   defp commit!(path) do

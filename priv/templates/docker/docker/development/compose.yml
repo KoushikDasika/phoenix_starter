@@ -1,0 +1,32 @@
+# The Phoenix and Vite servers. Included by compose.yml in the project root.
+services:
+  app:
+    build:
+      context: .
+      args:
+        UID: "${HOST_UID:-1000}"
+    init: true
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Read by config/dev.exs and config/test.exs.
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      # Read by config/dev.exs and assets/vite.config.js. Listening on every
+      # address makes the published ports work; they are loopback only.
+      BIND_IP: 0.0.0.0
+    volumes:
+      - ../..:/app
+      # Kept apart from the host's copies, which may be for another platform.
+      - build:/app/_build
+      - deps:/app/deps
+      - node_modules:/app/assets/node_modules
+
+volumes:
+  build:
+  deps:
+  node_modules:

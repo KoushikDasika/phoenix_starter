@@ -6,11 +6,17 @@ setup:
     mise install
     mise exec -- mix local.hex --if-missing --force
     mise exec -- mix local.rebar --if-missing --force
-    docker compose up -d --wait
+    docker compose up -d --wait postgres
     mise exec -- mix setup
 
-# Start the Phoenix server.
+# Run the database, Phoenix and Vite in Docker.
 up:
+    # Docker would create missing mount points as root.
+    mkdir -p _build deps assets/node_modules
+    HOST_UID="$(id -u)" docker compose up --build
+
+# Start Phoenix and Vite on this machine instead. Needs `setup` and `services-up`.
+server:
     mise exec -- mix phx.server
 
 # Open IEx with the app loaded.
@@ -31,8 +37,8 @@ lint:
 
 # Start the database and wait until it is healthy.
 services-up:
-    docker compose up -d --wait
+    docker compose up -d --wait postgres
 
-# Stop the database. Data is kept.
+# Stop everything in Docker. Data is kept.
 services-down:
     docker compose down
