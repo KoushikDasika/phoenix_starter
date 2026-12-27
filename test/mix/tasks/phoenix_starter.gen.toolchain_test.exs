@@ -20,6 +20,13 @@ defmodule Mix.Tasks.PhoenixStarter.Gen.ToolchainTest do
     assert recipes =~ ~r/^setup:\n(    .*\n)+?    docker compose up -d --wait postgres$/m
   end
 
+  test "has a top-level `just test` that starts the database first" do
+    app = phoenix_app() |> generate(@task)
+
+    assert read(app, "justfile") =~ "test *ARGS: (dev::test ARGS)"
+    assert read(app, "just/dev.just") =~ "test *ARGS: services-up"
+  end
+
   test "ignores dotenv files and keeps the existing rules" do
     rules = phoenix_app() |> generate(@task) |> read(".gitignore") |> String.split("\n")
 

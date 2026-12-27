@@ -33,7 +33,7 @@ just dev server
 | --- | --- |
 | `just dev up` | Run the database, Phoenix and Vite in Docker |
 | `just dev server` | Start Phoenix and Vite on this machine instead |
-| `just dev test` | Run the Elixir tests |
+| `just test` | Start the database if needed and run the Elixir tests |
 | `just dev test-frontend` | Type-check the frontend and run its tests |
 | `just dev lint` | Compile without warnings, check formatting, run Credo |
 | `just dev shell` | Open IEx with the app loaded |

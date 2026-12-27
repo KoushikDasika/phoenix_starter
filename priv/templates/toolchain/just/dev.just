@@ -23,8 +23,8 @@ server:
 shell:
     mise exec -- iex -S mix
 
-# Run the Elixir tests.
-test *ARGS:
+# Start the database if needed and run the Elixir tests.
+test *ARGS: services-up
     mise exec -- mix test {{ARGS}}
 
 # Type-check the frontend and run its tests.

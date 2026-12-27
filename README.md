@@ -257,7 +257,7 @@ The `justfile` puts the everyday commands in one place:
 | `just dev up` | Run the database, Phoenix and Vite in Docker |
 | `just dev server` | Start Phoenix and Vite on this machine instead |
 | `just dev shell` | Open IEx with the app loaded |
-| `just dev test` | Run the Elixir tests; arguments are passed on |
+| `just test` | Start the database if needed and run the Elixir tests; arguments are passed on. Same as `just dev test` |
 | `just dev test-frontend` | Type-check the frontend and run its tests |
 | `just dev lint` | Compile without warnings, check formatting, run strict Credo |
 | `just dev services-up` | Start the database and wait until it is healthy |
